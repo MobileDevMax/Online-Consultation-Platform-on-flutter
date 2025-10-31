@@ -1,0 +1,139 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(OnlineConsultationApp());
+
+class OnlineConsultationApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Online Consultation Platform',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final List<String> categories = ['Lawyers', 'Psychologists', 'Doctors'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Select a Category'),
+      ),
+      body: ListView.builder(
+        itemCount: categories.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: Icon(Icons.category),
+            title: Text(categories[index]),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ExpertsListPage(category: categories[index]),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ExpertsListPage extends StatelessWidget {
+  final String category;
+
+  ExpertsListPage({required this.category});
+
+  final Map<String, List<Map<String, String>>> expertsData = {
+    'Lawyers': [
+      {'name': 'John Doe', 'specialty': 'Family Law'},
+      {'name': 'Jane Smith', 'specialty': 'Corporate Law'},
+    ],
+    'Psychologists': [
+      {'name': 'Alice Johnson', 'specialty': 'Cognitive Therapy'},
+      {'name': 'Bob Williams', 'specialty': 'Child Psychology'},
+    ],
+    'Doctors': [
+      {'name': 'Dr. Emily Davis', 'specialty': 'General Surgery'},
+      {'name': 'Dr. Michael Brown', 'specialty': 'Cardiology'},
+    ],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final experts = expertsData[category] ?? [];
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Experts in $category'),
+      ),
+      body: ListView.builder(
+        itemCount: experts.length,
+        itemBuilder: (context, index) {
+          final expert = experts[index];
+          return ListTile(
+            leading: Icon(Icons.person),
+            title: Text(expert['name'] ?? ''),
+            subtitle: Text(expert['specialty'] ?? ''),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ExpertProfilePage(expert: expert),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class ExpertProfilePage extends StatelessWidget {
+  final Map<String, String> expert;
+
+  ExpertProfilePage({required this.expert});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(expert['name'] ?? 'Expert Profile'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Icon(Icons.person, size: 100),
+            SizedBox(height: 16),
+            Text(
+              expert['name'] ?? '',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 8),
+            Text(
+              expert['specialty'] ?? '',
+              style: TextStyle(fontSize: 18),
+            ),
+            SizedBox(height: 24),
+            ElevatedButton(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Start Consultation functionality coming soon!')),
+                );
+              },
+              child: Text('Start Consultation'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
